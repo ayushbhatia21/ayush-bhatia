@@ -5,7 +5,7 @@ A daily check of the INDmoney "Swing trading" watchlist for daily Supertrend (10
 - **BUY shortlist:** the Supertrend turns green today, ADX(14) is at least 20 and +DI is above −DI.
 - **EXIT:** the Supertrend turns red today, and the green run it ends began with a signal that met the BUY rules. Red flips on other stocks are ignored.
 
-A scheduled task runs it at 3:20 PM IST on weekdays and emails the result. It reads the watchlist fresh from INDmoney on each run, so stocks you add are included. On market holidays it reports that there was no session and stops. The scheduled task carries its own copy of `st_alert.py`, so changing this file does not change the scheduled run.
+A scheduled task runs it at 3:20 PM IST on weekdays and emails the result. It reads the watchlist fresh from INDmoney on each run, so stocks you add are included; if INDmoney can't be reached it uses `watchlist_fallback.txt`, a snapshot from 18 Dec 2026. On market holidays it reports that there was no session and stops. Each run fetches `st_alert.py` from the `claude/bharat-dynamics-analysis-4xjn2r` branch, so changes pushed there change the scheduled run.
 
 Signals at 3:20 PM are based on the day's candle before the 3:30 close, so a flip can still reverse by the close.
 
